@@ -1,752 +1,264 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Soheil Sheikh Ahmadi - Control Systems & AI</title>
-
-  <!-- Basic styling -->
-  <style>
-    :root {
-      --bg: #050816;
-      --bg-alt: #0b1020;
-      --accent: #4f46e5;
-      --accent-soft: rgba(79, 70, 229, 0.15);
-      --text: #e5e7eb;
-      --muted: #9ca3af;
-      --card: #111827;
-      --border: #1f2937;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.55);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      background: radial-gradient(circle at top, #111827 0, #020617 55%, #020617 100%);
-      color: var(--text);
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-    a:hover {
-      text-decoration: underline;
-    }
-
-    header {
-      position: relative;
-      overflow: hidden;
-      padding: 32px 20px 56px;
-    }
-
-    .hero {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr);
-      gap: 32px;
-      align-items: center;
-    }
-
-    @media (max-width: 900px) {
-      .hero {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.4);
-      color: var(--muted);
-      font-size: 12px;
-      margin-bottom: 12px;
-    }
-
-    .pill-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: #22c55e;
-    }
-
-    .hero-title {
-      font-size: clamp(2.2rem, 4vw, 2.9rem);
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      margin-bottom: 10px;
-    }
-
-    .hero-title span {
-      background: linear-gradient(135deg, #4f46e5, #06b6d4);
-      -webkit-background-clip: text;
-      color: transparent;
-    }
-
-    .hero-subtitle {
-      font-size: 0.98rem;
-      color: var(--muted);
-      max-width: 34rem;
-      margin-bottom: 18px;
-    }
-
-    .hero-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
-    }
-
-    .tag-chip {
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.8);
-      border: 1px solid rgba(75, 85, 99, 0.9);
-      font-size: 11px;
-      color: #e5e7eb;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      border: 1px solid transparent;
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease, border-color 0.12s ease;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #4f46e5, #06b6d4);
-      color: white;
-      box-shadow: 0 14px 35px rgba(15, 23, 42, 0.9);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 18px 45px rgba(15, 23, 42, 1);
-    }
-
-    .btn-ghost {
-      background: rgba(15, 23, 42, 0.7);
-      border-color: rgba(148, 163, 184, 0.4);
-      color: var(--text);
-    }
-
-    .btn-ghost:hover {
-      background: rgba(15, 23, 42, 0.9);
-      transform: translateY(-1px);
-    }
-
-    .hero-avatar-wrapper {
-      justify-self: center;
-    }
-
-    .hero-avatar {
-      width: 190px;
-      height: 190px;
-      border-radius: 50%;
-      border: 3px solid rgba(148, 163, 184, 0.7);
-      padding: 6px;
-      background: radial-gradient(circle, #0f172a, #020617);
-      box-shadow: var(--shadow-soft);
-      object-fit: cover;
-    }
-
-    nav.main-nav {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(15, 23, 42, 0.97);
-      border-top: 1px solid #111827;
-      border-bottom: 1px solid #111827;
-      backdrop-filter: blur(10px);
-    }
-
-    .nav-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 18px;
-      font-size: 0.9rem;
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-    }
-
-    .nav-links a:hover {
-      color: #e5e7eb;
-    }
-
-    main {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 28px 18px 48px;
-    }
-
-    section {
-      margin-bottom: 32px;
-    }
-
-    section h2 {
-      font-size: 1.25rem;
-      margin-bottom: 12px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #e5e7eb;
-    }
-
-    section h2 span {
-      font-size: 0.8rem;
-      color: var(--muted);
-      font-weight: 400;
-      margin-left: 6px;
-    }
-
-    .section-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1.3fr);
-      gap: 18px;
-    }
-    @media (max-width: 900px) {
-      .section-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: var(--radius-lg);
-      padding: 18px 18px 16px;
-      box-shadow: var(--shadow-soft);
-      border: 1px solid var(--border);
-    }
-
-    .card + .card {
-      margin-top: 12px;
-    }
-
-    .card-title {
-      font-size: 0.95rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .muted {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .pill-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .pill-small {
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(17, 24, 39, 0.9);
-      border: 1px solid rgba(55, 65, 81, 0.9);
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .pub-list {
-      list-style: none;
-      display: grid;
-      gap: 10px;
-      font-size: 0.9rem;
-    }
-
-    .pub-item {
-      padding: 10px 12px;
-      border-radius: var(--radius-md);
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(55, 65, 81, 0.75);
-    }
-
-    .pub-meta {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .pub-links {
-      font-size: 0.8rem;
-      margin-top: 4px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      font-size: 0.72rem;
-      color: #c7d2fe;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-right: 6px;
-    }
-
-    .timeline {
-      list-style: none;
-      border-left: 1px solid rgba(55, 65, 81, 0.9);
-      margin-left: 8px;
-      padding-left: 14px;
-      font-size: 0.9rem;
-    }
-
-    .timeline li {
-      margin-bottom: 10px;
-      position: relative;
-    }
-
-    .timeline li::before {
-      content: "";
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--accent);
-      position: absolute;
-      left: -4.5px;
-      top: 4px;
-      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.25);
-    }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-      gap: 16px;
-    }
-    @media (max-width: 900px) {
-      .two-col { grid-template-columns: 1fr; }
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      font-size: 0.9rem;
-    }
-
-    footer {
-      border-top: 1px solid #111827;
-      padding: 14px 16px 22px;
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--muted);
-      background: #020617;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soheil Sheikh Ahmadi, Robotics and Control</title>
+<meta name="description" content="Robotics and control researcher. Observer design, state estimation, switched and impulsive systems, parallel robots, and RoboCup.">
+<meta property="og:title" content="Soheil Sheikh Ahmadi, Robotics and Control">
+<meta property="og:description" content="Robotics and control researcher, seeking a postdoctoral or research position.">
+<meta property="og:image" content="https://soheilsheikhahmadi.github.io/profile.jpg">
+<meta property="og:url" content="https://soheilsheikhahmadi.github.io/">
+<link rel="canonical" href="https://soheilsheikhahmadi.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d2238'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffb62e'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Soheil Sheikh Ahmadi","url":"https://soheilsheikhahmadi.github.io/","image":"https://soheilsheikhahmadi.github.io/profile.jpg","jobTitle":"Robotics and control researcher","worksFor":{"@type":"Organization","name":"Vira Fanavar Tural","url":"https://vft-tech.ir"},"alumniOf":"University of Tabriz","sameAs":["https://orcid.org/0009-0000-5863-2148","https://scholar.google.com/citations?user=v_0zkdcAAAAJ","https://www.linkedin.com/in/soheil-sheikh-ahmadi-777b8b2a1/"]}</script>
+<style>
+@font-face{font-family:Archivo;src:url("assets/archivo.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--navy:#0d2238;--ink:#13263a;--soft:#4a5d70;--steel:#e8edf1;--line:#c5d0d9;--blue:#1565a8;--teal:#0a7a78;--rust:#b5461a;--plum:#6a3f8f;--ochre:#8c6200;--green:#2b7540;--amber:#ffb62e;
+--grid:linear-gradient(rgba(255,255,255,.075) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.075) 1px,transparent 1px) 0 0/24px 24px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:400 1.0625rem/1.6 Archivo,Arial,sans-serif;color:var(--ink);background:#fff}
+a{color:var(--blue);text-underline-offset:.18em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+ul{list-style:none;padding:0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+nav{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;border-bottom:1px solid #33495f}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:8px 28px;min-height:60px}
+nav a{color:#fff;text-decoration:none}nav a:hover{text-decoration:underline}
+nav .me{font-weight:650;white-space:nowrap}
+nav ul{display:flex;gap:24px;overflow-x:auto;font-size:.97rem}nav li a{display:block;padding:10px 0}
+.hero{position:relative;background:var(--grid),var(--navy);color:#fff;overflow:hidden}
+#field{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;min-height:660px;align-items:center;padding-top:36px;padding-bottom:36px;pointer-events:none;position:relative}
+.hero a,.hero button{pointer-events:auto}
+h1{font-size:clamp(2.5rem,5.2vw,4.3rem);font-weight:700;line-height:1.02;letter-spacing:-.025em}
+.lede{font-size:1.25rem;line-height:1.5;max-width:30em;margin:24px 0 12px}
+.seek{font-weight:600;color:var(--amber);max-width:32em;margin-bottom:28px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.btn,.kick{font:600 1rem/1 Archivo,Arial,sans-serif;padding:15px 22px;border-radius:3px;text-decoration:none;cursor:pointer;border:1px solid #fff}
+.btn{background:#fff;color:var(--navy)}.btn.b2,.kick{background:transparent;color:#fff}
+.btn:hover,.kick:hover{background:var(--amber);border-color:var(--amber);color:var(--navy)}
+.prof{display:flex;flex-wrap:wrap;gap:6px 22px}.prof a{color:#fff}
+.stage{align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;min-height:560px}
+.stage .ctl{display:flex;align-items:center;gap:20px}.stage p{font-size:.95rem;line-height:1.45;color:#d4dee7}.kick{flex:none;padding:13px 18px}
+.plots{height:150px;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:1160px;margin:0 auto;padding:0 28px;gap:28px}
+.stats div{border-top:5px solid var(--c);padding:20px 0 0;color:var(--soft);line-height:1.4}
+.stats b{display:block;color:var(--c);font-size:2.7rem;font-weight:700;line-height:1.05;letter-spacing:-.02em;margin-bottom:4px}
+.stats div:nth-child(1){--c:var(--blue)}.stats div:nth-child(2){--c:var(--teal)}.stats div:nth-child(3){--c:var(--plum)}.stats div:nth-child(4){--c:var(--rust)}
+section{padding:88px 0 0}
+h2{font-size:clamp(1.8rem,3vw,2.4rem);font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-bottom:32px}
+h3{font-size:1.125rem;font-weight:650;line-height:1.35}
+.about{display:grid;grid-template-columns:260px minmax(0,1fr);gap:52px;align-items:start}
+.about img{width:260px;height:300px;object-fit:cover;border-radius:3px;display:block}
+.about p{max-width:68ch;margin-bottom:16px}
+.about .lead{font-size:1.5rem;font-weight:650;line-height:1.3;margin-bottom:18px}
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:56px 0 0}
+.path li{border-top:3px solid var(--c);padding:22px 24px 0 0;position:relative}
+.path li::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;background:var(--c)}
+.path p{color:var(--soft)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px;color:#fff}
+.three div{background:var(--grid),var(--c);padding:28px 26px 34px}.three h3{font-size:1.25rem;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:44px 24px}
+#projects{background:var(--steel);margin-top:88px;padding:80px 0}
+.proj{grid-column:span 3;--c:var(--blue)}.proj:nth-child(1){grid-column:span 8}.proj:nth-child(2){grid-column:span 4}
+#p-vehicle{--c:var(--rust)}#p-pump{--c:var(--teal)}#p-rescue{--c:var(--plum)}#p-sanitizer{--c:var(--green)}#p-uvlamp{--c:var(--ochre)}
+.pic{position:relative;background:var(--grid),var(--c);height:190px;border-radius:3px;overflow:hidden;margin-bottom:16px}
+.proj:nth-child(-n+2) .pic{height:340px}
+.pic svg{width:100%;height:100%;padding:16px;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.pic .fill{fill:var(--c)}.pic .ball{fill:var(--amber);stroke:none}.pic .dash{stroke:var(--amber);stroke-dasharray:5 8}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.proj p{max-width:60ch}.when{color:var(--soft);font-size:.97rem;margin-bottom:6px}
+.co{background:var(--grid),var(--teal);color:#fff;padding:72px 0}
+.co .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:64px;align-items:center}
+.co h2{margin-bottom:18px}.co p{max-width:56ch;margin-bottom:26px}
+.co li{padding:18px 0;font-weight:650;font-size:1.2rem;line-height:1.35;border-top:1px solid rgba(255,255,255,.5)}.co li:last-child{border-bottom:1px solid rgba(255,255,255,.5)}
+.co li span{display:block;font-size:1rem;font-weight:400}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.filters button{font:550 .97rem/1 Archivo,Arial,sans-serif;color:var(--ink);padding:12px 15px;border-radius:3px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.filters button:hover{border-color:var(--ink)}.filters [aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.gh{font-size:1.3rem}
+.group{--c:var(--blue)}.group[data-kind=chapter]{--c:var(--plum)}.group[data-kind=conference]{--c:var(--teal)}.group[data-kind=review]{--c:var(--rust)}
+.group .gh{color:var(--c);border-bottom:3px solid var(--c);padding-bottom:8px;margin:40px 0 0}
+.pub{display:grid;grid-template-columns:72px minmax(0,1fr);padding:18px 0;border-bottom:1px solid var(--line)}
+.pub[data-kind=review]{grid-template-columns:minmax(0,1fr)}.pub[data-kind=review] .yr{display:none}
+.yr{font-variant-numeric:tabular-nums;font-weight:650;color:var(--c);line-height:1.5}
+.pub a{color:var(--ink);text-decoration-color:var(--c)}.pub a:hover{color:var(--c)}
+.pub>div{max-width:80ch}.pub p{font-size:1rem;color:var(--soft)}.pub b{color:var(--ink);font-weight:600}
+.q{display:inline-block;background:var(--c);color:#fff;border-radius:2px;font-size:.82rem;font-weight:650;line-height:1;padding:4px 6px;margin:0 4px}
+.note::before{content:"("}.note::after{content:")"}
+.honors{background:var(--grid),var(--navy);color:#fff;margin-top:88px;padding:72px 0}
+.honors li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px;padding:15px 0}.honors li+li{border-top:1px solid #3d546b}
+.honors .yr{color:var(--amber)}.honors p{color:#d4dee7}
+.honors li:first-child h3{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:700;line-height:1.15;margin-bottom:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.two>div{border-top:4px solid var(--rust);padding-top:20px}.two>div+div{border-color:var(--green)}
+.two article{margin-bottom:28px}.two h4{font-size:1.125rem;font-weight:650;line-height:1.35}.two p{color:var(--soft)}.two .gh{margin:0 0 18px}
+dl{display:grid;grid-template-columns:230px minmax(0,1fr)}
+dt,dd{border-top:1px solid var(--line);padding:16px 0}dt{font-weight:650;color:var(--c)}
+dt:nth-of-type(1){--c:var(--blue)}dt:nth-of-type(2){--c:var(--teal)}dt:nth-of-type(3){--c:var(--plum)}dt:nth-of-type(4){--c:var(--rust)}dt:nth-of-type(5){--c:var(--green)}
+dd{margin:0;color:var(--ink)}
+footer{background:var(--grid),var(--navy);color:#fff;margin-top:88px;padding:72px 0 36px}footer a{color:#fff}
+footer .mail{font-size:clamp(1.15rem,2.6vw,1.7rem);font-weight:650;color:var(--amber);overflow-wrap:anywhere;display:inline-block;margin-bottom:18px}
+footer p{margin-bottom:8px}footer .prof{margin-top:24px}footer small{display:block;margin-top:48px;font-size:.92rem}
+.statsec{padding-top:48px}
+@media(max-width:860px){
+ .wrap,.stats{padding-left:20px;padding-right:20px}
+ nav .wrap{flex-direction:column;align-items:flex-start;gap:0;padding-top:10px}nav ul{width:100%;gap:20px}html{scroll-padding-top:100px}
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}.stage .ctl{flex-direction:column;align-items:flex-start;gap:14px}.stage{min-height:600px}
+ .stats{grid-template-columns:1fr 1fr}section{padding-top:64px}.honors,#projects{margin-top:64px;padding:56px 0}.co{padding:56px 0}
+ .about,.three,.two,.co .wrap{grid-template-columns:minmax(0,1fr);gap:28px}.three{gap:0}.about img{width:208px;height:240px}
+ .path{grid-template-columns:minmax(0,1fr);gap:36px}.grid{grid-template-columns:minmax(0,1fr)}.proj:nth-child(n){grid-column:auto}
+ .proj:nth-child(n) .pic{height:auto;aspect-ratio:8/5}.pub{grid-template-columns:56px minmax(0,1fr)}
+ .honors li,dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{border:0;padding:0 0 16px}dt{padding-bottom:4px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
+<nav aria-label="Main"><div class="wrap"><a class="me" href="#top">Soheil Sheikh Ahmadi</a>
+<ul><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#publications">Publications</a></li><li><a href="#honors">Honors</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
 
-  <!-- HERO -->
-  <header>
-    <div class="hero">
-      <div>
-        <div class="pill">
-          <span class="pill-dot"></span> Control Systems • AI • Robotics
-        </div>
-        <h1 class="hero-title">
-          Dr. <span>Soheil Sheikh Ahmadi</span>
-        </h1>
-        <p class="hero-subtitle">
-          Control systems researcher specializing in impulsive switched systems, observer design, and intelligent control,
-          integrating machine learning and deep reinforcement learning for robotics, energy, and autonomous systems.
-        </p>
+<header class="hero" id="top">
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="wrap">
+<div>
+<h1>Soheil Sheikh Ahmadi</h1>
+<p class="lede">Robotics and control researcher. I combine rigorous theory with hands-on robot building.</p>
+<p class="seek">I am seeking a postdoctoral or research position in robotics and control.</p>
+<div class="acts"><a class="btn" href="Soheil-Sheikh-Ahmadi.pdf">View CV (PDF)</a><a class="btn b2" href="mailto:soheil.sheikhahmadi@gmail.com">Email me</a></div>
+<div class="prof"><a href="https://scholar.google.com/citations?hl=en&amp;user=v_0zkdcAAAAJ">Google Scholar</a><a href="https://www.linkedin.com/in/soheil-sheikh-ahmadi-777b8b2a1/">LinkedIn</a><a href="https://orcid.org/0009-0000-5863-2148">ORCID</a></div>
+</div>
+<div class="stage" id="stage"><div class="plots" id="plots"></div><div class="ctl"><button class="kick" type="button" id="kick">Disturb the ball</button><p>Live simulation of a simplified Stewart platform under state feedback. Click the plate to move the setpoint.</p></div></div>
+</div>
+</header>
+<div class="statsec"><div class="stats"><div><b>7</b>journal articles, 5 in Q1/Q2 journals</div><div><b>6</b>conference papers</div><div><b>1</b>Springer book chapter</div><div><b>1st</b>at RoboCup 2024, as head coach</div></div></div>
 
-        <div class="hero-tags">
-          <span class="tag-chip">Impulsive / Switched Systems</span>
-          <span class="tag-chip">Observers &amp; State Estimation</span>
-          <span class="tag-chip">Model Predictive &amp; Robust Control</span>
-          <span class="tag-chip">Reinforcement Learning</span>
-          <span class="tag-chip">Robotics &amp; Mechatronics</span>
-          <span class="tag-chip">Smart Energy Systems</span>
-        </div>
+<main>
+<section id="about"><div class="wrap">
+<h2>About</h2>
+<div class="about"><img src="profile.jpg" alt="Portrait of Soheil Sheikh Ahmadi" width="260" height="300">
+<div><p class="lead">I work where control theory meets real machines.</p>
+<p>My Ph.D. starts from a practical problem: how do you know what a system is doing when you cannot measure everything, its dynamics switch between modes, and its state can jump? I design observers that estimate both the hidden states and the active mode, even with unknown inputs and noisy measurements. This work is published in ISA Transactions, IET Control Theory &amp; Applications, and the International Journal of Dynamics and Control.</p>
+<p>My master’s research was on the Stewart platform, the six-legged robot at the top of this page. I have studied sliding mode, fuzzy, dynamic matrix and nonlinear predictive control for it, and later used reinforcement learning to solve its inverse kinematics.</p>
+<p>I also build. I have coached robotics teams since 2013, and in 2024 I was head coach of the team that won the SuperTeam Soccer League at RoboCup in the Netherlands. In 2021 I co-founded Vira Fanavar Tural, where we turn models into robots, pump controllers and embedded boards that work in the field.</p>
+<p>I teach mechatronics and control laboratories at the University of Tabriz and Urmia University of Technology. Next, I want to join a research group in robotics and control, as a postdoc or researcher, and bring estimation and learning-based control to real robots.</p></div></div>
+<ul class="path">
+<li style="--c:var(--rust)"><h3>B.Sc., Electrical Engineering</h3><p>Electronics</p></li>
+<li style="--c:var(--blue)"><h3>M.Sc., Mechatronics</h3><p>University of Tabriz. Modelling and control of the 6-DOF Stewart platform.</p></li>
+<li style="--c:var(--teal)"><h3>Ph.D., Electrical Engineering (Control Systems)</h3><p>University of Tabriz. Observer design and state estimation for impulsive switched systems.</p></li>
+<li style="--c:var(--plum)"><h3>Next: postdoctoral research</h3><p>Robotics and control. <a href="mailto:soheil.sheikhahmadi@gmail.com">Email me</a> if your group is hiring.</p></li>
+</ul>
+<div class="three">
+<div style="--c:var(--blue)"><h3>Robotics</h3><p>Autonomous systems and motion control, sensor fusion, embedded and real-time implementation, field robotics and cyber-physical systems.</p></div>
+<div style="--c:var(--plum)"><h3>Control</h3><p>Model predictive control and robust optimization, switched, impulsive and hybrid systems, state estimation and unknown input observers.</p></div>
+<div style="--c:var(--green)"><h3>Learning and multi-agent systems</h3><p>Reinforcement learning, data-driven control, networked and distributed control.</p></div>
+</div></div></section>
 
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="Soheil-Sheikh-Ahmadi.pdf" target="_blank">
-            View CV (PDF)
-          </a>
-          <a class="btn btn-ghost" href="https://scholar.google.com/citations?hl=en&user=v_0zkdcAAAAJ" target="_blank">
-            Google Scholar
-          </a>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/soheil-sheikh-ahmadi-777b8b2a1/" target="_blank">
-            LinkedIn
-          </a>
-        </div>
-      </div>
+<section id="projects"><div class="wrap"><h2>Projects</h2><div class="grid"><article class="proj" id="p-robocup"><div class="pic"><svg viewBox="0 0 400 250" aria-hidden="true"><circle cx="185" cy="125" r="62"/><path d="M236 90a62 62 0 0 1 0 70l-18-14v-42z" class="cut"/><rect x="172" y="50" width="26" height="12" rx="3"/><rect x="172" y="188" width="26" height="12" rx="3"/><rect x="110" y="112" width="12" height="26" rx="3"/><circle cx="178" cy="125" r="22"/><path d="M178 103v44M156 125h44"/><circle cx="258" cy="125" r="17" class="ball"/></svg><img src="images/projects/robocup.jpg" alt="Soccer robots for RoboCup and IranOpen" onerror="this.remove()"></div><h3>Soccer robots for RoboCup and IranOpen</h3><p class="when">2024 to 2026</p><p>As head coach, I led teams to 1st place in the SuperTeam Soccer League at RoboCup 2024 in the Netherlands and at IranOpen in 2025 and 2026.</p></article><article class="proj" id="p-vehicle"><div class="pic"><svg viewBox="0 0 400 250" aria-hidden="true"><g class="mv"><path d="M95 160v-28l34-8 28-34h78l34 36 38 8v26z"/><path d="M168 99h30v25h-52zM207 99h24l24 25h-48z"/><circle cx="142" cy="162" r="19" class="fill"/><circle cx="262" cy="162" r="19" class="fill"/><rect x="184" y="72" width="26" height="18" rx="4"/><path d="M318 112q16 22 0 44M332 100q26 34 0 68"/></g><path d="M60 183h290"/></svg><img src="images/projects/vehicle.jpg" alt="Autonomous vehicle" onerror="this.remove()"></div><h3>Autonomous vehicle</h3><p class="when">University of Tabriz, 2024 to 2025</p><p>A self-driving platform built for robotic competitions.</p></article><article class="proj" id="p-pump"><div class="pic"><svg viewBox="0 0 400 250" aria-hidden="true"><circle cx="130" cy="135" r="42"/><circle cx="130" cy="135" r="9"/><g class="mv"><circle cx="130" cy="135" r="36" stroke="none"/><path d="M130 126q20-18 30-6M139 138q14 22-4 30M122 140q-26 8-32-10"/></g><path d="M130 93h66V70M88 135H50"/><rect x="215" y="75" width="125" height="105" rx="8"/><path d="M230 160h95M230 160V92M230 158c14-70 26-54 40-50s30 2 55 2"/><path d="M230 108h95" class="dash"/></svg><img src="images/projects/pump.jpg" alt="Pump control and embedded boards" onerror="this.remove()"></div><h3>Pump control and embedded boards</h3><p class="when">Vira Fanavar Tural, 2021 to present</p><p>Intelligent pump controllers and custom boards, taken from theoretical modelling to field-validated products.</p></article><article class="proj" id="p-rescue"><div class="pic"><svg viewBox="0 0 400 250" aria-hidden="true"><g class="mv"><rect x="115" y="135" width="165" height="46" rx="23"/><circle cx="139" cy="158" r="12"/><circle cx="198" cy="158" r="12"/><circle cx="256" cy="158" r="12"/><path d="M262 141l62-40a13 13 0 0 1 15 21l-60 48M150 135v-20h80v20M180 115l-22-44 58-20"/><rect x="214" y="38" width="32" height="22" rx="4"/><circle cx="158" cy="71" r="5" class="fill"/></g><path d="M40 181h90M280 181h30l18-18h40"/></svg><img src="images/projects/rescue.jpg" alt="Mobile rescue robot" onerror="this.remove()"></div><h3>Mobile rescue robot</h3><p class="when">Urmia University of Technology, 2019 to 2020</p><p>A mobile robot for search and rescue.</p></article><article class="proj" id="p-sanitizer"><div class="pic"><svg viewBox="0 0 400 250" aria-hidden="true"><rect x="150" y="40" width="100" height="92" rx="12"/><path d="M185 132v12h30v-12"/><rect x="172" y="58" width="56" height="42" rx="5"/><path d="M200 152v6M188 154l-3 6M212 154l3 6"/><path class="mv" d="M110 196h70q20 0 30-10l34-6q14 0 8 11l-30 18q-12 8-30 8h-82"/><path d="M172 80h56"/></svg><img src="images/projects/sanitizer.jpg" alt="Touch-free hand sanitizer dispenser" onerror="this.remove()"></div><h3>Touch-free hand sanitizer dispenser</h3><p class="when">Vira Fanavar Tural, 2020 to 2021</p><p>A smart dispenser that works without contact.</p></article><article class="proj" id="p-uvlamp"><div class="pic"><svg viewBox="0 0 400 250" aria-hidden="true"><rect x="130" y="88" width="140" height="34" rx="17"/><rect x="108" y="84" width="22" height="42" rx="4"/><rect x="270" y="84" width="22" height="42" rx="4"/><path d="M146 105h108"/><path class="mv" d="M150 140v26M175 140v38M200 140v44M225 140v38M250 140v26M175 70V50M200 70V42M225 70V50"/></svg><img src="images/projects/uvlamp.jpg" alt="UV air disinfection lamp" onerror="this.remove()"></div><h3>UV air disinfection lamp</h3><p class="when">Iranian patent, granted 2021</p><p>A UV-based lamp that disinfects air and inactivates viruses.</p></article></div></div></section>
 
-      <div class="hero-avatar-wrapper">
-        <img src="profile.jpg" alt="Soheil Sheikh Ahmadi" class="hero-avatar">
-      </div>
-    </div>
-  </header>
+<section class="co" id="company"><div class="wrap"><div><h2>Vira Fanavar Tural</h2><p>The company I co-founded in 2021 and lead as CEO, based at the University of Tabriz Science and Technology Park. We take ideas from theoretical modelling to field-validated industrial products.</p><a class="btn" href="https://vft-tech.ir">Visit vft-tech.ir</a></div>
+<ul><li>Custom robotic platforms<span>Intelligent robotics, designed and built to order</span></li><li>Intelligent pump control<span>Controllers and smart monitoring for industry</span></li><li>Embedded boards<span>Electronics and automation, from prototype to product</span></li></ul></div></section>
 
-  <!-- STICKY NAV -->
-  <nav class="main-nav">
-    <div class="nav-inner">
-      <div style="font-size:0.85rem;color:#9ca3af;">soheilsheikhahmadi.github.io</div>
-      <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#research">Research</a>
-        <a href="#publications">Publications</a>
-        <a href="#projects">Projects</a>
-        <a href="#awards">Awards</a>
-        <a href="#teaching">Teaching</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </div>
-  </nav>
+<section id="publications"><div class="wrap"><h2>Publications</h2>
+<div class="filters" role="group" aria-label="Filter publications"><button type="button" data-f="all" aria-pressed="true">All 20</button><button type="button" data-f="journal" aria-pressed="false">Journal articles 7</button><button type="button" data-f="chapter" aria-pressed="false">Book chapter 1</button><button type="button" data-f="conference" aria-pressed="false">Conference papers 6</button><button type="button" data-f="review" aria-pressed="false">Submitted and under review 6</button></div><div class="group" data-kind="journal"><h3 class="gh">Journal articles</h3><ul><li class="pub" data-kind="journal"><span class="yr">2025</span><div><h3><a href="https://doi.org/10.1007/s40435-025-01982-2">Observer design for switching signal and states for a class of nonlinear impulsive switching systems</a></h3><p><b>Soheil Sheikh Ahmadi</b>, Farzad Hashemzadeh, Mohammad Ali Badamchizadeh</p><p><i>International Journal of Dynamics and Control</i> <span class="q">Q2</span> <span class="note">From my Ph.D.</span></p></div></li><li class="pub" data-kind="journal"><span class="yr">2025</span><div><h3><a href="https://doi.org/10.1049/cth2.70081">Robust observer for linear impulsive switched systems in the presence of unknown input signal and measurement noise</a></h3><p><b>Soheil Sheikh Ahmadi</b>, Farzad Hashemzadeh</p><p><i>IET Control Theory &amp; Applications</i> <span class="q">Q2</span> <span class="note">From my Ph.D.</span></p></div></li><li class="pub" data-kind="journal"><span class="yr">2025</span><div><h3><a href="https://doi.org/10.1007/s40435-025-01843-y">Solving inverse kinematics for a 6-DOF Stewart platform using the DDPG algorithm</a></h3><p><b>Soheil Sheikh Ahmadi</b>, Arash Rahmani</p><p><i>International Journal of Dynamics and Control</i> <span class="q">Q2</span> <span class="note">From my M.Sc.</span></p></div></li><li class="pub" data-kind="journal"><span class="yr">2024</span><div><h3><a href="https://doi.org/10.1016/j.isatra.2024.09.019">Reduced order state estimation for a class of impulsive switched systems with unknown inputs</a></h3><p><b>Soheil Sheikh Ahmadi</b>, Farzad Hashemzadeh, Mohammad Ali Badamchizadeh</p><p><i>ISA Transactions</i> <span class="q">Q1</span> <span class="note">From my Ph.D.</span></p></div></li><li class="pub" data-kind="journal"><span class="yr">2023</span><div><h3><a href="https://doi.org/10.1002/asjc.2912">Comment on S. Ahmed, H. Wang, and Y. Tian, “Robust adaptive fractional-order terminal sliding mode control for lower-limb exoskeleton”</a></h3><p>Mohammad Hossein Samaei, <b>Soheil Sheikh Ahmadi</b>, Mojtaba Naderi Soorki, Seyed Shoja Amini</p><p><i>Asian Journal of Control</i> <span class="q">Q2</span></p></div></li><li class="pub" data-kind="journal"><span class="yr">2020</span><div><h3>Nonlinear model predictive control of a Stewart platform based on an improved dynamic model</h3><p><b>Soheil Sheikh Ahmadi</b>, Arash Rahmani</p><p><i>International Journal of Theoretical and Applied Mechanics</i> <span class="note">From my M.Sc.</span></p></div></li><li class="pub" data-kind="journal"><span class="yr">2020</span><div><h3>Position control of a Stewart platform using dynamic matrix control</h3><p><b>Soheil Sheikh Ahmadi</b>, Arash Rahmani</p><p><i>Majlesi Journal of Mechatronic Systems</i> <span class="note">From my M.Sc.</span></p></div></li></ul></div><div class="group" data-kind="chapter"><h3 class="gh">Book chapter</h3><ul><li class="pub" data-kind="chapter"><span class="yr">2026</span><div><h3>An AI-Enhanced Framework for Switched and Hybrid Systems</h3><p><b>Soheil Sheikh Ahmadi</b>, Arash Rahmani</p><p><i>Mechatronic Systems: Modelling, Sensing, and Intelligent Control, Springer Singapore</i> <span class="note">ISBN 978-981-92-5469-9</span></p></div></li></ul></div><div class="group" data-kind="conference"><h3 class="gh">Conference papers</h3><ul><li class="pub" data-kind="conference"><span class="yr">2025</span><div><h3><a href="https://doi.org/10.1109/ICEE67339.2025.11213797">Observer-Based Controller for Impulsive Switched Systems with Uncertain Inputs</a></h3><p><b>Soheil Sheikh Ahmadi</b>, Farzad Hashemzadeh, Mohammad Ali Badamchizadeh</p><p><i>33rd International Conference on Electrical Engineering (ICEE), IEEE</i> <span class="note">From my Ph.D.</span></p></div></li><li class="pub" data-kind="conference"><span class="yr">2025</span><div><h3><a href="https://doi.org/10.1109/ICCKE68588.2025.11273344">Intelligent Adaptive Control of Wheeled Mobile Robots with MLP Neural Networks under Input Constraints</a></h3><p><b>Soheil Sheikh Ahmadi</b>, Arash Rahmani</p><p><i>15th International Conference on Computer and Knowledge Engineering (ICCKE)</i></p></div></li><li class="pub" data-kind="conference"><span class="yr">2025</span><div><h3><a href="https://doi.org/10.1109/IPRIA68579.2025.11263754">A Novel Deep Learning Framework for Brain Tumor Detection Enhanced by Runge-Kutta Optimization</a></h3><p><b>Soheil Sheikh Ahmadi</b>, Alireza Sheikh Ahmadi</p><p><i>7th International Conference on Pattern Recognition and Image Analysis (IPRIA)</i></p></div></li><li class="pub" data-kind="conference"><span class="yr">2025</span><div><h3><a href="https://doi.org/10.1109/ICTEM66196.2025.11063645">Data-Driven Energy Consumption Prediction: A Comprehensive Approach to Smart Energy Management</a></h3><p><b>Soheil Sheikh Ahmadi</b>, Alireza Sheikh Ahmadi</p><p><i>10th International Conference on Technology and Energy Management (ICTEM)</i></p></div></li><li class="pub" data-kind="conference"><span class="yr">2019</span><div><h3>Adaptive fuzzy integral sliding-mode control for parallel Stewart mechanism</h3><p><b>Soheil Sheikh Ahmadi</b>, Arash Rahmani</p><p><i>3rd National Conference on Electrical and Computer Engineering (NEC2019)</i> <span class="note">From my M.Sc.</span></p></div></li><li class="pub" data-kind="conference"><span class="yr">2017</span><div><h3>Position control of a six-DOF Stewart mechanism using sliding mode control</h3><p><b>Soheil Sheikh Ahmadi</b>, Arash Rahmani</p><p><i>2nd International Conference on Electrical Engineering</i> <span class="note">From my M.Sc.</span></p></div></li></ul></div><div class="group" data-kind="review"><h3 class="gh">Submitted and under review</h3><ul><li class="pub" data-kind="review"><span class="yr"></span><div><h3><a href="https://doi.org/10.21203/rs.3.rs-10698396/v1">GPR-Assisted Whale Optimization for PID Controller Tuning in Automotive Cruise Control Systems</a></h3><p><b>Soheil Sheikh Ahmadi</b></p><p><i>Discover Electronics</i> <span class="note">Under review, link opens the preprint</span></p></div></li><li class="pub" data-kind="review"><span class="yr"></span><div><h3><a href="https://doi.org/10.21203/rs.3.rs-11281500/v1">Skin Cancer Classification Enhanced by Shark Smell Optimization for Hyperparameter Tuning</a></h3><p><b>Soheil Sheikh Ahmadi</b>, Behyad Zarnaghi</p><p><i>Signal, Image and Video Processing</i> <span class="note">Under review, link opens the preprint</span></p></div></li><li class="pub" data-kind="review"><span class="yr"></span><div><h3><a href="https://doi.org/10.21203/rs.3.rs-11383505/v1">Dynamic Stabilization of Biped Robots on Compound Terrains via Upper-Body Compensated Hybrid Switching ZMP Control</a></h3><p>Arash Rahmani, <b>Soheil Sheikh Ahmadi</b>, Mohammad Hatamnezhad</p><p><i>Discover Robotics</i> <span class="note">Under review, link opens the preprint</span></p></div></li><li class="pub" data-kind="review"><span class="yr"></span><div><h3><a href="https://doi.org/10.21203/rs.3.rs-11155838/v1">Optimized Fuzzy Control and Simulation for Vibration Mitigation in Fighter Aircraft Landing Gear Using Magnetorheological Dampers</a></h3><p>Arash Rahmani, <b>Soheil Sheikh Ahmadi</b>, Hossein Mahmoudi</p><p><i>Discover Vehicles</i> <span class="note">Under review, link opens the preprint</span></p></div></li><li class="pub" data-kind="review"><span class="yr"></span><div><h3>Provably safe reinforcement learning for direct switching control of DC–DC converters…</h3><p><i>International Journal of Dynamics and Control</i> <span class="note">Submitted</span></p></div></li><li class="pub" data-kind="review"><span class="yr"></span><div><h3>Separating Inertia, Actuation and Sampling Effects in Redundantly Actuated Planar…</h3><p><i>Journal of the Brazilian Society of Mechanical Sciences and Engineering</i> <span class="note">Under review</span></p></div></li></ul></div></div></section>
 
-  <!-- MAIN CONTENT -->
-  <main>
+<section class="honors" id="honors"><div class="wrap"><h2>Honors and patent</h2><ul>
+<li><span class="yr">2024</span><div><h3>World champion, RoboCup, Netherlands</h3><p>1st place, SuperTeam Soccer League, as head coach</p></div></li>
+<li><span class="yr">2025, 2026</span><div><h3>1st place, IranOpen RoboCup</h3><p>SuperTeam Soccer League, as head coach and mentor</p></div></li>
+<li><span class="yr">2024</span><div><h3>2nd place, IranOpen RoboCup</h3><p>Soccer League, as head coach and mentor</p></div></li>
+<li><span class="yr">2022</span><div><h3>Honored member, National Elites Foundation of Iran</h3></div></li>
+<li><span class="yr">2021</span><div><h3>Patent: UV-based air disinfection lamp for virus inactivation</h3><p>Granted by the Iranian Patent Office</p></div></li>
+</ul></div></section>
 
-    <!-- About + Research -->
-    <section id="about">
-      <div class="section-grid">
-        <div>
-          <h2>About <span>/ background</span></h2>
-          <div class="card">
-            <p class="muted">
-              I received my Ph.D. in Electrical Engineering – Control Systems (2024) from the University of Tabriz,
-              following an M.Sc. in Mechatronics Engineering (2017) and a B.Sc. in Electrical Engineering – Electronics.
-              I currently serve as CEO of Vira Fanavar Tural Company, where I lead R&amp;D on smart energy systems,
-              autonomous robotics, and industrial control solutions.
-            </p>
-            <p class="muted" style="margin-top:8px;">
-              My research focuses on observer and controller design for nonlinear impulsive switched systems under
-              uncertainties and unknown inputs, as well as intelligent and learning-based control approaches
-              for robotic and energy systems.
-            </p>
-          </div>
-        </div>
+<section id="experience"><div class="wrap"><h2>Experience and teaching</h2><div class="two">
+<div><h3 class="gh">Professional experience</h3>
+<article><h4>CEO and co-founder, <a href="https://vft-tech.ir">Vira Fanavar Tural</a></h4><p class="when">2021 to present</p><p>I lead R&amp;D in intelligent robotics, embedded automation and smart monitoring at the University of Tabriz Science and Technology Park.</p></article>
+<article><h4>Head coach and technical mentor, robotics teams</h4><p class="when">2013 to present</p><p>I mentor RoboCup and other teams in system integration, embedded firmware and real-time control.</p></article>
+<article><h4>Lead instructor, technical workshops</h4><p class="when">2018 to present</p><p>Industrial control and PLC automation, embedded prototyping with Raspberry Pi, and simulation in MATLAB/Simulink.</p></article></div>
+<div><h3 class="gh">Teaching and peer review</h3>
+<article><h4>Adjunct lecturer and visiting faculty</h4><p class="when">University of Tabriz and Urmia University of Technology</p><p>Courses: Mechatronics I and II, Specialized English for Electrical and Control Engineers.</p><p>Laboratories: Linear Control Systems, Digital Control Systems, Industrial Control and Automation.</p></article>
+<article><h4>Reviewer</h4><p>Journal of the Brazilian Society of Mechanical Sciences and Engineering (2026)</p><p>International Journal of Industrial Electronics Control and Optimization</p><p>34th International Conference on Electrical Engineering, ICEE (2026)</p></article></div>
+</div></div></section>
 
-        <div id="research">
-          <h2>Research Interests <span>/ focus areas</span></h2>
-          <div class="card">
-            <ul class="muted" style="list-style:disc;margin-left:18px;">
-              <li>Observer design and state estimation for nonlinear and impulsive switched systems.</li>
-              <li>Robust, model predictive, and sliding-mode control for complex dynamical systems.</li>
-              <li>Deep reinforcement learning and optimization for robotic manipulators and Stewart platforms.</li>
-              <li>Intelligent energy management, data-driven control, and smart grid applications.</li>
-              <li>Deep learning and medical image analysis for decision support in healthcare.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
+<section id="skills"><div class="wrap"><h2>Technical skills</h2><dl>
+<dt>Programming</dt><dd>C/C++, Python (PyTorch, TensorFlow, Scikit-learn, NumPy), Linux/Ubuntu, Bash, Git/GitHub</dd>
+<dt>Robotics and simulation</dt><dd>ROS / ROS 2 (Navigation, MoveIt, TF2), Gazebo, MuJoCo, MATLAB/Simulink</dd>
+<dt>Control and AI</dt><dd>Switched and impulsive systems, Robust and nonlinear control, MPC, Observer design, Reinforcement learning, Optimization algorithms (WOA, GPR)</dd>
+<dt>Embedded and hardware</dt><dd>Teensy, Arduino, Raspberry Pi, BeagleBone, Siemens PLC, LOGO!, Altium Designer, Proteus, SolidWorks, 3D printing</dd>
+<dt>Documentation</dt><dd>LaTeX, Microsoft Office, Adobe Photoshop</dd>
+</dl></div></section>
+</main>
 
-    <!-- Publications -->
-    <section id="publications">
-      <h2>Publications <span>/ journals &amp; conferences</span></h2>
+<footer id="contact"><div class="wrap"><h2>Contact</h2>
+<a class="mail" href="mailto:soheil.sheikhahmadi@gmail.com">soheil.sheikhahmadi@gmail.com</a>
+<p><a href="mailto:soheil.sheikhahmadi@tabrizu.ac.ir">soheil.sheikhahmadi@tabrizu.ac.ir</a></p><p><a href="tel:+989141862400">+98 914 186 2400</a></p>
+<div class="prof"><a href="https://scholar.google.com/citations?hl=en&amp;user=v_0zkdcAAAAJ">Google Scholar</a><a href="https://www.linkedin.com/in/soheil-sheikh-ahmadi-777b8b2a1/">LinkedIn</a><a href="https://orcid.org/0009-0000-5863-2148">ORCID</a><a href="Soheil-Sheikh-Ahmadi.pdf">CV (PDF)</a></div>
+<small>© 2026 Soheil Sheikh Ahmadi</small></div></footer>
 
-      <div class="two-col">
-        <!-- Journals -->
-        <div class="card">
-          <div class="card-title">Journal Articles</div>
-          <ul class="pub-list">
+<script>
+// Publication filter
+const fb=document.querySelectorAll('.filters button');
+fb.forEach(b=>b.onclick=()=>{fb.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.group').forEach(g=>g.hidden=b.dataset.f!=='all'&&g.dataset.kind!==b.dataset.f)});
 
-            <li class="pub-item">
-              <span class="badge">2025 · Int. J. Dynamics &amp; Control</span><br>
-              <strong>Observer Design for Switching Signal and States for a Class of Nonlinear Impulsive Switching Systems.</strong><br>
-              Soheil Sheikh Ahmadi, Farzad Hashemzadeh, Mohammad Ali Badamchizadeh.
-            </li>
-
-            <li class="pub-item">
-              <span class="badge">2025 · IET Control Theory &amp; Applications</span><br>
-              <strong>Robust Observer for Linear Impulsive Switched Systems in the Presence of Unknown Input Signal and Measurement Noise.</strong><br>
-              Soheil Sheikh Ahmadi, Farzad Hashemzadeh.
-            </li>
-
-            <li class="pub-item">
-              <span class="badge">2025 · Int. J. Dynamics &amp; Control</span><br>
-              <strong>Solving Inverse Kinematics for a 6-DOF Stewart Platform Using the DDPG Algorithm.</strong><br>
-              Soheil Sheikh Ahmadi, Arash Rahmani.
-            </li>
-
-            <li class="pub-item">
-              <span class="badge">2024 · ISA Transactions</span><br>
-              <strong>Reduced Order State Estimation for a Class of Impulsive Switched Systems with Unknown Inputs.</strong><br>
-              Soheil Sheikh Ahmadi, Farzad Hashemzadeh, Mohammad Ali Badamchizadeh.
-            </li>
-
-            <li class="pub-item">
-              <span class="badge">2023 · Asian Journal of Control</span><br>
-              <strong>Comment on “Robust Adaptive Fractional-Order Terminal Sliding Mode Control for Lower-Limb Exoskeleton”.</strong><br>
-              Mohammad Hossein Samaei, Soheil Sheikh Ahmadi, Mojtaba Naderi Soorki, Seyed Shoja Amini.
-            </li>
-
-            <li class="pub-item">
-              <span class="badge">2020 · Int. J. Theoretical &amp; Applied Mechanics</span><br>
-              <strong>Nonlinear Model Predictive Control of a Stewart Platform Based on Improved Dynamic Model.</strong><br>
-              Soheil Sheikh Ahmadi, Arash Rahmani.
-            </li>
-
-            <li class="pub-item">
-              <span class="badge">2020 · Majlesi J. Mechatronic Systems</span><br>
-              <strong>Position Control of a Stewart Platform Using Dynamic Matrix Control.</strong><br>
-              Soheil Sheikh Ahmadi, Arash Rahmani.
-            </li>
-
-            <li class="pub-item">
-              <span class="badge">2019 · JMEST</span><br>
-              <strong>Boundary Condition Effect on Micro-Beams Using Newton–Raphson.</strong><br>
-              Soheil Sheikh Ahmadi.
-            </li>
-
-          </ul>
-        </div>
-
-        <!-- Conferences -->
-        <div class="card">
-          <div class="card-title">Conference Papers</div>
-          <ul class="pub-list">
-
-            <li class="pub-item">
-              <span class="badge">2025 · ICTEM 2025</span><br>
-              <strong>Data-Driven Energy Consumption Prediction: A Comprehensive Approach to Smart Energy Management.</strong><br>
-              Soheil Sheikh Ahmadi, Alireza Sheikh Ahmadi.
-              <div class="pub-links">
-                <a href="https://ieeexplore.ieee.org/document/11263754" target="_blank">IEEE Xplore</a>
-              </div>
-            </li>
-
-            <li class="pub-item">
-              <span class="badge">2025 · ICEE 2025</span><br>
-              <strong>Observer-Based Controller for Impulsive Switched Systems with Uncertain Inputs.</strong><br>
-              Soheil Sheikh Ahmadi, Farzad Hashemzadeh, Mohammad Ali Badamchizadeh.
-              <div class="pub-links">
-                <a href="https://ieeexplore.ieee.org/document/11213797" target="_blank">IEEE Xplore</a>
-                <a href="icee2025_observer.html" target="_blank">Index Page</a>
-              </div>
-            </li>
-
-            <li class="pub-item">
-              <span class="badge">2025 · IPRIA 2025</span><br>
-              <strong>A Novel Deep Learning Framework for Brain Tumor Detection Enhanced by Runge-Kutta Optimization.</strong><br>
-              Soheil Sheikh Ahmadi, Alireza Sheikh Ahmadi.
-              <div class="pub-links">
-                <a href="https://ieeexplore.ieee.org/document/11263754" target="_blank">IEEE Xplore</a>
-                <a href="ipria2025_brain_tumor.html" target="_blank">Index Page</a>
-              </div>
-            </li>
-
-            <li class="pub-item">
-              <span class="badge">2025 · ICCKE 2025</span><br>
-              <strong>Intelligent Adaptive Control of Wheeled Mobile Robots with MLP Neural Networks under Input Constraints.</strong><br>
-              Soheil Sheikh Ahmadi, Arash Rahmani.
-            </li>
-
-            <li class="pub-item">
-              <span class="badge">2019 · NEC 2019</span><br>
-              <strong>Adaptive Fuzzy Sliding-Mode Control.</strong>
-            </li>
-
-            <li class="pub-item">
-              <span class="badge">2017 · Int. Conf. on EE</span><br>
-              <strong>Position Control of Six-DOF Stewart Mechanism Using SMC.</strong>
-            </li>
-
-            <li class="pub-item">
-              <span class="badge">2016 · Int. Conf. on E&amp;CE</span><br>
-              <strong>PID Controller for Stewart Mechanism.</strong>
-            </li>
-
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects & Awards -->
-    <section id="projects">
-      <h2>Projects <span>/ selected work</span></h2>
-      <div class="two-col">
-
-        <div class="card">
-          <div class="card-title">Research &amp; Engineering Projects</div>
-          <ul class="timeline">
-            <li>
-              <strong>Autonomous Vehicle for Robotic Competitions</strong><br>
-              <span class="muted">University of Tabriz · 2024–2025</span>
-            </li>
-            <li>
-              <strong>Non-Contact Smart Hand Sanitizer Dispenser</strong><br>
-              <span class="muted">Vira Fanavar Tural · 2020–2021</span>
-            </li>
-            <li>
-              <strong>Mobile Rescue Robot for Search &amp; Rescue</strong><br>
-              <span class="muted">Urmia University of Technology · 2019–2020</span>
-            </li>
-          </ul>
-        </div>
-
-        <div id="awards" class="card">
-          <div class="card-title">Awards &amp; Recognition</div>
-          <ul class="timeline">
-            <li>
-              <strong>1st Place – IranOpen 2025, SuperTeam Soccer League</strong><br>
-              <span class="muted">Head coach, school robotics team.</span>
-            </li>
-            <li>
-              <strong>1st Place – RoboCup 2024 (Netherlands), SuperTeam Soccer League</strong><br>
-              <span class="muted">Head coach, Iranian student team.</span>
-            </li>
-            <li>
-              <strong>2nd Place – IranOpen 2024</strong><br>
-              <span class="muted">Head coach, school robotics team.</span>
-            </li>
-            <li>
-              <strong>Member, National Elites Foundation of Iran</strong><br>
-              <span class="muted">Since 2022.</span>
-            </li>
-          </ul>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Teaching & Experience -->
-    <section id="teaching">
-      <h2>Teaching &amp; Professional Experience</h2>
-      <div class="two-col">
-        <div class="card">
-          <div class="card-title">Teaching</div>
-          <ul class="timeline">
-            <li>
-              <strong>Mechatronics I &amp; II</strong><br>
-              <span class="muted">Urmia University of Technology · 2025</span>
-            </li>
-            <li>
-              <strong>Industrial Control Lab, Digital Control Lab</strong><br>
-              <span class="muted">University of Tabriz · 2021–2025</span>
-            </li>
-            <li>
-              <strong>Instrumentation Lab</strong><br>
-              <span class="muted">University of Tabriz · 2022–2024</span>
-            </li>
-            <li>
-              <strong>TA – Control &amp; Engineering Courses</strong><br>
-              <span class="muted">University of Tabriz · 2018–2021</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <div class="card-title">Professional Experience</div>
-          <ul class="timeline">
-            <li>
-              <strong>CEO</strong> – Vira Fanavar Tural Company<br>
-              <span class="muted">Tabriz, Iran · 2021 – Present</span>
-            </li>
-            <li>
-              <strong>Deputy Director</strong> – NADCO<br>
-              <span class="muted">Urmia, Iran · 2011 – 2016</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Patent & Skills -->
-    <section>
-      <div class="two-col">
-        <div class="card">
-          <div class="card-title">Patent</div>
-          <p class="muted">
-            <strong>UV-Based Air Disinfection Lamp</strong> – Iranian Patent Office (2021).<br>
-            Innovative system for virus inactivation and air disinfection during the COVID-19 pandemic.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-title">Technical Skills</div>
-          <div class="pill-list">
-            <span class="pill-small">MATLAB / Simulink</span>
-            <span class="pill-small">Python</span>
-            <span class="pill-small">C/C++</span>
-            <span class="pill-small">TensorFlow / Keras</span>
-            <span class="pill-small">Reinforcement Learning</span>
-            <span class="pill-small">ROS</span>
-            <span class="pill-small">Control Design (MPC, SMC, Fuzzy)</span>
-            <span class="pill-small">Observers &amp; State Estimation</span>
-            <span class="pill-small">Embedded Systems (Arduino, Raspberry Pi, STM32)</span>
-            <span class="pill-small">PCB Design (Altium, Proteus, Multisim)</span>
-            <span class="pill-small">Linux &amp; LaTeX</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact">
-      <h2>Contact <span>/ get in touch</span></h2>
-      <div class="card contact-grid">
-        <div>
-          <div class="card-title">Contact Details</div>
-          <p class="muted">
-            Email:<br>
-            <a href="mailto:soheil.sheikhahmadi@tabrizu.ac.ir">soheil.sheikhahmadi@tabrizu.ac.ir</a><br><br>
-            Phone (IR): +98 914 186 2400
-          </p>
-        </div>
-        <div>
-          <div class="card-title">Online Profiles</div>
-          <p class="muted">
-            <a href="https://scholar.google.com/citations?hl=en&user=v_0zkdcAAAAJ" target="_blank">Google Scholar</a><br>
-            <a href="https://orcid.org/0009-0000-5863-2148" target="_blank">ORCID</a><br>
-            <a href="https://www.linkedin.com/in/soheil-sheikh-ahmadi-777b8b2a1/" target="_blank">LinkedIn</a><br>
-            <a href="https://soheilsheikhahmadi.github.io/" target="_blank">GitHub Pages</a>
-          </p>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    © 2025 Soheil Sheikh Ahmadi · Control Systems & AI
-  </footer>
+// Ball-on-plate demo: state feedback sets plate tilt, inverse kinematics sets the six legs
+(()=>{
+const cv=document.getElementById('field'),c=cv.getContext('2d'),hero=cv.parentElement,st=document.getElementById('stage'),pb=document.getElementById('plots');
+const A=12*5/7,H=1.2,SE=.48,CE=.877,D=Math.PI/180,T=6;
+const COL=['#4da3ff','#2fd0c3','#ffb62e','#ff7d4d','#c08bf0','#8fd06a'];
+let W,Hh,s,cx,cy,P,raf=0,last=0,time=0,p=[0,0],v=[0,0],t=[0,0],ref=[0,0],log=[];
+const base=[],top=[];
+for(let k=0;k<3;k++)for(const q of[1,-1]){const b=(120*k+90+q*14)*D,u=(120*k+90+q*46)*D;
+  base.push([Math.cos(b),Math.sin(b),0]);top.push([.74*Math.cos(u),.74*Math.sin(u)])}
+const pr=(x,y,z)=>[cx+s*x,cy+s*(y*SE-z*CE)],pz=(x,y)=>H-t[0]*x-t[1]*y,pl=(x,y,d=0)=>pr(x,y,pz(x,y)+d);
+const len=()=>base.map((b,i)=>Math.hypot(top[i][0]-b[0],top[i][1]-b[1],pz(...top[i])));
+const L0=len()[0];
+function ring(f,r,x0=0,y0=0){c.beginPath();for(let i=0;i<=72;i++){const a=i*5*D;c.lineTo(...f(x0+r*Math.cos(a),y0+r*Math.sin(a),0))}c.closePath()}
+function seg(a,b,w,k){c.strokeStyle=k;c.lineWidth=w;c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke()}
+function size(){const d=Math.min(devicePixelRatio||1,2),h=hero.getBoundingClientRect(),r=st.getBoundingClientRect(),q=pb.getBoundingClientRect();
+  W=h.width;Hh=h.height;cv.width=W*d;cv.height=Hh*d;c.setTransform(d,0,0,d,0,0);
+  P={x:q.left-h.left,y:q.top-h.top,w:q.width,h:q.height};
+  const free=q.top-r.top;s=Math.min(r.width/2.7,free/2.5);cx=r.left-h.left+r.width/2;cy=r.top-h.top+free/2+s*.42;draw()}
+function plot(x,w,title,series,m){const y=P.y+24,h=P.h-24;
+  c.fillStyle='#d4dee7';c.font='500 14px Archivo,Arial,sans-serif';c.textBaseline='alphabetic';c.fillText(title,x,P.y+12);
+  c.fillStyle='rgba(5,18,32,.75)';c.fillRect(x,y,w,h);c.strokeStyle='#3d546b';c.lineWidth=1;c.strokeRect(x+.5,y+.5,w-1,h-1);
+  c.beginPath();c.moveTo(x,y+h/2);c.lineTo(x+w,y+h/2);c.stroke();
+  c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.lineWidth=2;
+  series.forEach(([f,k])=>{c.strokeStyle=k;c.beginPath();for(const e of log)c.lineTo(x+w-(time-e.t)/T*w,y+h/2-f(e)/m*h/2);c.lineTo(x+w,log.length?y+h/2-f(log[log.length-1])/m*h/2:y+h/2);c.stroke()});c.restore()}
+function draw(){c.clearRect(0,0,W,Hh);c.lineCap='butt';c.lineJoin='round';
+  c.fillStyle='#1b344c';ring(pr,1.2);c.fill();c.strokeStyle='#6f879d';c.lineWidth=1.5;c.stroke();
+  c.fillStyle='rgba(0,0,0,.28)';ring(pr,.86);c.fill();
+  const L=base.map((b,i)=>({b,k:COL[i],u:[...top[i],pz(...top[i])]})).sort((a,b)=>a.b[1]-b.b[1]);
+  for(const{b,u,k}of L){const at=f=>pr(...b.map((q,i)=>q+(u[i]-q)*f)),n=.62/Math.hypot(u[0]-b[0],u[1]-b[1],u[2]-b[2]);
+    seg(at(0),at(1),s*.036,'#dfe7ee');seg(at(.04),at(n),s*.085,'#8fa3b5');seg(at(.04),at(n),s*.045,'#b9c7d3');seg(at(n-.07),at(n),s*.1,k);seg(at(.05),at(.12),s*.1,k);
+    c.fillStyle='#dfe7ee';c.beginPath();c.arc(...pr(...b),s*.042,0,7);c.fill()}
+  c.fillStyle='#71879b';ring((x,y)=>pl(x,y,-.06),1);c.fill();
+  c.fillStyle='#e3e9ee';ring(pl,1);c.fill();
+  c.strokeStyle='#a9b8c5';c.lineWidth=1;for(const r of[.33,.66]){ring(pl,r);c.stroke()}
+  for(const[a,b]of[[[-1,0],[1,0]],[[0,-1],[0,1]]])seg(pl(...a),pl(...b),1,'#a9b8c5');
+  c.strokeStyle='#1565a8';c.lineWidth=2;c.beginPath();for(const e of log)if(time-e.t<3)c.lineTo(...pl(e.x,e.y));c.stroke();
+  c.strokeStyle='#b5461a';c.lineWidth=2;ring(pl,.13,...ref);c.stroke();
+  c.fillStyle='rgba(13,34,56,.28)';ring(pl,.1,...p);c.fill();
+  const b=pl(p[0],p[1],.11),g=c.createRadialGradient(b[0]-s*.04,b[1]-s*.05,s*.01,b[0],b[1],s*.115);g.addColorStop(0,'#ffe0b0');g.addColorStop(.45,'#f28a1e');g.addColorStop(1,'#a84a08');
+  c.fillStyle=g;c.beginPath();c.arc(...b,s*.11,0,7);c.fill();
+  const w=(P.w-20)/2;plot(P.x,w,'Ball position, x and y',[[e=>e.x,COL[0]],[e=>e.y,COL[2]]],1);
+  plot(P.x+w+20,w,'Change in six leg lengths',COL.map((k,i)=>[e=>e.l[i]-L0,k]),.26)}
+function step(h){const u=[0,1].map(i=>(-5*(p[i]-ref[i])-3.8*v[i])/A),m=Math.hypot(...u),k=m>.28?.28/m:1;
+  for(const i of[0,1]){t[i]+=(u[i]*k-t[i])*h/.08;v[i]+=A*t[i]*h;p[i]+=v[i]*h}
+  const r=Math.hypot(...p);if(r>.86){const n=p.map(q=>q/r),w=v[0]*n[0]+v[1]*n[1];p=n.map(q=>q*.86);if(w>0)v=v.map((q,i)=>q-1.4*w*n[i])}}
+function loop(n){let d=Math.min((n-last)/1000,.05);last=n;time+=d;for(;d>0;d-=.004)step(Math.min(d,.004));
+  log.push({t:time,x:p[0],y:p[1],l:len()});while(time-log[0].t>T)log.shift();draw();
+  const e=Math.hypot(p[0]-ref[0],p[1]-ref[1])+Math.hypot(...v)+Math.hypot(...t);raf=e>.004?requestAnimationFrame(loop):0}
+function run(){if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}}
+document.getElementById('kick').onclick=()=>{const a=Math.random()*6.283;v=[1.9*Math.cos(a),1.9*Math.sin(a)];run()};
+const at=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left-cx)/s,((e.clientY-r.top-cy)/s+H*CE)/SE]};
+cv.onpointermove=e=>cv.style.cursor=Math.hypot(...at(e))<1?'crosshair':'';
+cv.onclick=e=>{const q=at(e),r=Math.hypot(...q);if(r<1){ref=r>.65?q.map(z=>z*.65/r):q;run()}};
+new ResizeObserver(size).observe(hero);size();document.fonts.ready.then(size);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(()=>{v=[1.7,-.8];run()},700);
+})();
+</script>
 </body>
 </html>
