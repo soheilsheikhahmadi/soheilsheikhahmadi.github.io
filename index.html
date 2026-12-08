@@ -32,7 +32,8 @@ nav ul{display:flex;gap:24px;overflow-x:auto;font-size:.97rem}nav li a{display:b
 #field{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;min-height:660px;align-items:center;padding-top:36px;padding-bottom:36px;pointer-events:none;position:relative}
 .hero a,.hero button{pointer-events:auto}
-h1{font-size:clamp(2.5rem,5.2vw,4.3rem);font-weight:700;line-height:1.02;letter-spacing:-.025em}
+h1{font-size:min(3.15rem,calc((100vw - 110px)/21));font-weight:700;line-height:1.1;letter-spacing:-.025em;white-space:nowrap}
+.lede,.seek{text-wrap:balance}
 .lede{font-size:1.25rem;line-height:1.5;max-width:30em;margin:24px 0 12px}
 .seek{font-weight:600;color:var(--amber);max-width:32em;margin-bottom:28px}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
@@ -106,6 +107,7 @@ footer p{margin-bottom:8px}footer .prof{margin-top:24px}footer small{display:blo
 @media(max-width:860px){
  .wrap,.stats{padding-left:20px;padding-right:20px}
  nav .wrap{flex-direction:column;align-items:flex-start;gap:0;padding-top:10px}nav ul{width:100%;gap:20px}html{scroll-padding-top:100px}
+ h1{font-size:min(3.15rem,calc((100vw - 40px)/10.3))}
  .hero .wrap{grid-template-columns:minmax(0,1fr)}.stage .ctl{flex-direction:column;align-items:flex-start;gap:14px}.stage{min-height:600px}
  .stats{grid-template-columns:1fr 1fr}section{padding-top:64px}.honors,#projects{margin-top:64px;padding:56px 0}.co{padding:56px 0}
  .about,.three,.two,.co .wrap{grid-template-columns:minmax(0,1fr);gap:28px}.three{gap:0}.about img{width:208px;height:240px}
